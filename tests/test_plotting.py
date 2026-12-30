@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -128,3 +131,9 @@ def test_a_single_case_count_is_drawn_as_a_marker():
         result = epidemic_volatility(cumulative([1, 2]), window=2)
 
     assert plot_volatility(result).axes[0].lines[0].get_marker() == "o"
+
+
+def test_importing_quantbio_does_not_load_matplotlib():
+    code = "import sys, quantbio; sys.exit('matplotlib' in sys.modules)"
+
+    assert subprocess.run([sys.executable, "-c", code]).returncode == 0
