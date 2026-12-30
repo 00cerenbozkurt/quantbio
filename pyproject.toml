@@ -3,12 +3,21 @@ name = "quantbio"
 version = "0.1.0"
 description = "Quant finance tools (volatility, GARCH, regime detection) for biological time series."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Ceren Bozkurt", email = "zuhrceren@icloud.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
