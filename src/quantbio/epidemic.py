@@ -51,7 +51,8 @@ def epidemic_volatility(
     two middle dates if `window` is even), so it also uses later observations.
     """
     new_cases = _new_cases(cases)
-    daily = len(cases) > 1 and cases.index[1] - cases.index[0] == pd.Timedelta(days=1)
+    # With fewer than two dates the spacing is unknown; report it as daily.
+    daily = len(cases) < 2 or cases.index[1] - cases.index[0] == pd.Timedelta(days=1)
     if weekly and daily:
         weeks = new_cases.resample("W-SUN")
         new_cases = weeks.sum()[weeks.count() == 7]

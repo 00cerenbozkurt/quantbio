@@ -104,3 +104,27 @@ def test_plot_uses_constrained_layout():
     assert sample_figure().get_layout_engine().__class__.__name__ == (
         "ConstrainedLayoutEngine"
     )
+
+
+def test_case_axis_never_uses_milli_prefix():
+    formatter = sample_figure().axes[0].yaxis.get_major_formatter()
+
+    assert formatter(0.8) == "0.8"
+    assert formatter(0) == "0"
+
+
+def test_a_single_value_is_drawn_as_a_marker():
+    result = epidemic_volatility(cumulative([1, 2, 4, 8]), window=2)
+
+    top, bottom = plot_volatility(result).axes
+
+    assert len(result.values) == 1
+    assert bottom.lines[0].get_marker() == "o"
+    assert top.lines[0].get_marker() == "None"
+
+
+def test_a_single_case_count_is_drawn_as_a_marker():
+    with pytest.warns(UserWarning):
+        result = epidemic_volatility(cumulative([1, 2]), window=2)
+
+    assert plot_volatility(result).axes[0].lines[0].get_marker() == "o"
