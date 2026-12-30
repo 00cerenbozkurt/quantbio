@@ -7,7 +7,9 @@ authors = [
     { name = "Ceren Bozkurt", email = "zuhrceren@icloud.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=3.1.2",
+]
 
 [build-system]
 requires = ["uv_build>=0.13.9,<0.14.0"]
