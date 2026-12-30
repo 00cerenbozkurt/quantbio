@@ -53,7 +53,7 @@ Doğruluk, gerçek verideki bilinen dalgalarla karşılaştırılarak kontrol ed
 
 ## Henüz kodda olmayanlar
 
-Kodda `log_returns`, `rolling_volatility`, `hello` ve `epidemic.py` içinde `growth_rates` ile `epidemic_volatility` (haftalığa toplama, orta tarih, ayarlı sonuç, uyarı) var. Grafik henüz yok.
+Kodda `log_returns`, `rolling_volatility`, `hello` ve `epidemic.py` içinde `growth_rates` ile `epidemic_volatility` (haftalığa toplama, orta tarih, ayarlı sonuç, uyarı) ve `plotting.py` içinde `plot_volatility` var.
 
 ## Açık sorular
 

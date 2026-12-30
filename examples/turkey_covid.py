@@ -13,7 +13,7 @@ import argparse
 
 import pandas as pd
 
-from quantbio import epidemic_volatility
+from quantbio import epidemic_volatility, plot_volatility
 
 # Cases are counted from 2020-12-11: on 2020-12-10 a backlog of earlier cases
 # was added to the total in a single day. Daily reporting stopped in June 2022.
@@ -36,6 +36,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("csv", help="path to the JHU global confirmed cases file")
     parser.add_argument("--window", type=int, required=True, help="weeks per window")
+    parser.add_argument("--plot", help="save the figure to this file, e.g. plot.png")
     args = parser.parse_args()
 
     cases = load_cumulative(args.csv, "Turkey")[FIRST_TOTAL:LAST_TOTAL]
@@ -45,6 +46,9 @@ def main() -> None:
     print(f"window={result.window} freq={result.freq} pseudocount={result.pseudocount}")
     for date, value in result.values.items():
         print(f"{date.date()}  {value:.3f}")
+
+    if args.plot:
+        plot_volatility(result, title="Turkey").savefig(args.plot, dpi=150)
 
 
 if __name__ == "__main__":

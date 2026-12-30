@@ -186,3 +186,12 @@ def test_volatility_rejects_window_below_two():
 def test_volatility_exported_from_package():
     assert quantbio.epidemic_volatility is epidemic_volatility
     assert quantbio.VolatilityResult is VolatilityResult
+
+
+@pytest.mark.parametrize("values", [[], [5]])
+@pytest.mark.parametrize("weekly, freq", [(False, "D"), (True, "W")])
+def test_volatility_frequency_when_dates_cannot_tell(values, weekly, freq):
+    with pytest.warns(UserWarning):
+        result = epidemic_volatility(cumulative(values), window=2, weekly=weekly)
+
+    assert result.freq == freq

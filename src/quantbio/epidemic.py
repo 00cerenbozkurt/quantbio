@@ -13,6 +13,7 @@ class VolatilityResult:
     """Volatility of the epidemic growth rate, with the settings that produced it."""
 
     values: pd.Series
+    new_cases: pd.Series  # per period, without the pseudocount
     window: int
     pseudocount: bool
     freq: str  # "D" or "W": the period of the growth rates
@@ -50,7 +51,8 @@ def epidemic_volatility(
     two middle dates if `window` is even), so it also uses later observations.
     """
     new_cases = _new_cases(cases)
-    daily = len(cases) > 1 and cases.index[1] - cases.index[0] == pd.Timedelta(days=1)
+    # With fewer than two dates the spacing is unknown; report it as daily.
+    daily = len(cases) < 2 or cases.index[1] - cases.index[0] == pd.Timedelta(days=1)
     if weekly and daily:
         weeks = new_cases.resample("W-SUN")
         new_cases = weeks.sum()[weeks.count() == 7]
@@ -68,7 +70,7 @@ def epidemic_volatility(
     values = pd.Series(
         volatility, index=rates.index[first : first + len(volatility)], dtype=float
     )
-    return VolatilityResult(values, window, pseudocount, "D" if daily else "W")
+    return VolatilityResult(values, new_cases, window, pseudocount, "D" if daily else "W")
 
 
 def _new_cases(cases: pd.Series) -> pd.Series:
